@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Autorização de áudio</title>
+<title>Mushiro - kato</title>
 
 <style>
 * {
@@ -13,26 +13,37 @@
 
 body {
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #101010;
-    color: white;
-    font-family: Arial, sans-serif;
 }
 
 .container {
-    background: #202020;
-    padding: 35px;
-    border-radius: 15px;
     text-align: center;
-    max-width: 380px;
+    background: #202020;
+    padding: 30px;
+    border-radius: 15px;
     width: 90%;
+    max-width: 350px;
+}
+
+button {
+    background: #e00000;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
 }
 
 #status {
-    color: #aaa;
+    color: #bbb;
     font-size: 14px;
 }
 </style>
@@ -41,30 +52,45 @@ body {
 <body>
 
 <div class="container">
-    <h2>Inicializando...</h2>
-    <p>Verificando disponibilidade da janela de áudio.</p>
-    <p id="status">Tentando abrir pop-up...</p>
+    <h2>Audio Player</h2>
+    <p id="status">Carregando áudio...</p>
+
+    <button id="play">REPRODUZIR</button>
+    <button id="stop">PARAR</button>
 </div>
 
+<audio id="audio" preload="auto">
+    <source src="./src/Grito.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-window.addEventListener("load", () => {
+const audio = document.getElementById("audio");
+const status = document.getElementById("status");
 
-    const popup = window.open(
-        "popup.html",
-        "AudioPopup",
-        "width=400,height=300"
-    );
-
-    const status = document.getElementById("status");
-
-    if (popup) {
-        status.textContent = "Pop-up aberto!";
-    } else {
-        status.textContent =
-            "O Chrome bloqueou o pop-up. Verifique o ícone na barra de endereço.";
+async function iniciarAudio() {
+    try {
+        await audio.play();
+        status.textContent = "Áudio reproduzindo!";
+    } catch (error) {
+        status.textContent = "O navegador bloqueou. Clique em REPRODUZIR.";
     }
+}
 
+audio.addEventListener("canplay", iniciarAudio, { once: true });
+
+audio.addEventListener("error", () => {
+    status.textContent = "Erro ao carregar src/Grito.mp3";
 });
+
+document.getElementById("play").addEventListener("click", iniciarAudio);
+
+document.getElementById("stop").addEventListener("click", () => {
+    audio.pause();
+    audio.currentTime = 0;
+    status.textContent = "Áudio parado.";
+});
+
+audio.load();
 </script>
 
 </body>
