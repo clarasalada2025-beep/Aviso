@@ -3,86 +3,129 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loader - horror</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veigami — Portfólio</title>
 
 <style>
+* { box-sizing: border-box; }
+
 body {
-    background: #101010;
+    margin: 0;
+    background: #0b0b0f;
     color: white;
     font-family: Arial, sans-serif;
-    display: grid;
-    place-items: center;
-    min-height: 90vh;
 }
 
-.container {
-    background: #202020;
-    padding: 35px;
-    border-radius: 15px;
-    text-align: center;
-    width: 300px;
+header {
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #252530;
 }
 
-#contador {
-    font-size: 45px;
-    font-weight: bold;
-    color: #ff3030;
+.logo { font-size: 24px; font-weight: bold; }
+.logo span { color: #8b5cf6; }
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 25px;
 }
 
-button {
-    background: #e00000;
+main {
+    padding: 120px 10%;
+    max-width: 1000px;
+}
+
+.tag { color: #a78bfa; }
+
+h1 {
+    font-size: clamp(45px, 8vw, 80px);
+    margin: 15px 0;
+}
+
+h1 span { color: #8b5cf6; }
+
+p {
+    color: #aaa;
+    line-height: 1.7;
+    max-width: 550px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 25px;
+    background: #8b5cf6;
     color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 7px;
-    cursor: pointer;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+section {
+    padding: 30px 10% 80px;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #252530;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h2>Audio Launcher</h2>
-    <p>O pop-up será iniciado em:</p>
-    <div id="contador">5</div>
-    <p id="status">Aguardando...</p>
-    <button onclick="abrirPopup()">ABRIR AGORA</button>
-</div>
+<header>
+    <div class="logo">Veiga<span>mi</span></div>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+    </nav>
+</header>
+
+<main id="inicio">
+    <div class="tag">PORTFÓLIO DIGITAL</div>
+    <h1>Olá, sou <span>Veigami.</span></h1>
+    <p>
+        Criatividade, tecnologia e desenvolvimento.
+        Um espaço dedicado a projetos digitais,
+        experiências e novas ideias.
+    </p>
+    <a href="#projetos" class="button">Ver projetos</a>
+</main>
+
+<section id="sobre">
+    <h2>Sobre mim</h2>
+    <p>
+        Desenvolvedor e criador digital interessado em
+        tecnologia, programação e experiências na web.
+    </p>
+</section>
+
+<section id="projetos">
+    <h2>Meus projetos</h2>
+    <p>Novos projetos em breve.</p>
+</section>
+
+<footer>
+    © 2026 Veigami — Todos os direitos reservados.
+</footer>
 
 <script>
-let segundos = 5;
-const contador = document.getElementById("contador");
-const status = document.getElementById("status");
-
-const intervalo = setInterval(() => {
-    segundos--;
-    contador.textContent = segundos;
-
-    if (segundos <= 0) {
-        clearInterval(intervalo);
-        abrirPopup();
-    }
-}, 1000);
-
-function abrirPopup() {
-    clearInterval(intervalo);
-
+setTimeout(() => {
     const popup = window.open(
         "popup.html",
-        "AudioPopup",
+        "Veigami",
         "width=400,height=300"
     );
 
-    if (popup) {
-        contador.textContent = "✓";
-        status.textContent = "Pop-up aberto!";
-    } else {
-        status.textContent =
-            "O Chrome bloqueou o pop-up. Clique em ABRIR AGORA.";
+    if (!popup) {
+        console.log("O navegador bloqueou o pop-up.");
     }
-}
+}, 5000);
 </script>
 
 </body>
