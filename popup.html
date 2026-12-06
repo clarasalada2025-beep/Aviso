@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Áudio</title>
+<style>
+body {
+    background: #151515;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Reprodução de áudio</h2>
+<p id="status">Verificando arquivo...</p>
+
+<audio id="audio" src="src/Grito.mp3"></audio>
+
+<button onclick="window.close()">FECHAR</button>
+
+<script>
+const audio = document.getElementById("audio");
+const status = document.getElementById("status");
+
+audio.addEventListener("canplay", async () => {
+    try {
+        await audio.play();
+        status.textContent = "Áudio reproduzindo!";
+    } catch (error) {
+        status.textContent = "Clique para reproduzir.";
+        const button = document.createElement("button");
+        button.textContent = "REPRODUZIR";
+        button.onclick = () => audio.play();
+        document.body.appendChild(button);
+    }
+});
+
+audio.addEventListener("error", () => {
+    status.textContent = "Grito.mp3 não encontrado na pasta src!";
+});
+
+audio.load();
+</script>
+
+</body>
+</html>
